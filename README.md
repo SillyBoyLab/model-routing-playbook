@@ -3,7 +3,9 @@
 > **Be slowly, be foolish.**
 > Benchmark by human real comments and real workflow follow-ups — not company scorecards.
 >
-> **[简体中文版 (README.zh-CN.md)](./README.zh-CN.md)** · Current version: `v0.1` (2026-12-29) · Next self-test check-in: `2027-01-12`
+> **[简体中文版 (README.zh-CN.md)](./README.zh-CN.md)** · Current version: `v0.2` (2027-01-01) · Next self-test check-in: `2027-01-12`
+>
+> **[Can Gemini Neon take over from Opus?](./evidence/2027-01-01-neon-vs-opus.md)** Two conflicting 3D edits and a new use for Astra before implementation. Chinese notes with an English summary.
 
 ## Why this repo exists
 
@@ -28,8 +30,8 @@ This is a living routing index I maintain first for **my own daily work and mult
 | --- | --- | --- | --- |
 | **1. Fuzzy idea / half-baked prompt** | Start with **Opus 5.5 / 5.6** to explore direction and push back when needed | Once the spec is locked, Opus is more prone to over-editing outside scope | 3 independent users across CN + EN (`r/GeminiAI` + Xiaohongshu), `2026-12-29` · **Pending self-test** |
 | **2. Clear spec / scoped feature or draft** | Route to **Neon**; have it restate goal, boundaries, and deliverables first | Mixed reports on large end-to-end delivery; direct disagreement on pure coding vs. Opus (depends heavily on stack & Opus 5.5 vs. 5.6) | Cross-community check, `2026-12-29` · **Pending self-test** |
-| **3. Code review / bug hunting / paper & report audit** | **Split writing & reviewing**: draft/build in Neon or Opus, run read-only review in **Astra (GPT 6.3)**, revise back in the builder | Astra feels overly defensive for open-ended feature/doc writing and can stall mid-task; Carbon for code audit has conflicting reports (positive on legacy Rust audit vs. optimistic misses in cold-start review) | Multiple independent workflows, `2026-12-29` · **Pending self-test** |
-| **4. 3D, animation, game visuals, visual frontend** | Prefer **Opus 5.6** (often paired with Astra 6.3); **avoid Neon** | Even inside `r/GeminiAI` (pro-Gemini home turf), multiple users drew a hard line here | 4 independent users across CN + EN, `2026-12-29` · **Strong counterexample signal** |
+| **3. Review or clarify a disagreement** | Ask Astra 6.3 to review a draft against its brief, or state the question each person is trying to answer before work starts | Some users still report stalls in open-ended planning | [First-hand observation and prior reports](./evidence/2027-01-01-neon-vs-opus.md) · Pending controlled test |
+| **4. 3D creation and editing** | Try Opus 5.6 for a base model. Test Neon High for edits with assets and tools in place | A costume edit worked. A car edit produced false claims of success. Verify with matched renders | [Two different tasks](./evidence/2027-01-01-neon-vs-opus.md) · Limited evidence for other visual work |
 | **5. Hard math, physics, long formal reasoning** | Prefer **GPT 6.3** or **Carbon** | Smooth human alignment ≠ strongest deep reasoning; do not extrapolate from everyday coding feel | Domain-specific practitioner feedback, `2026-12-29` · **Small sample** |
 | **6. Watchlist (unverified): Opus 5.5 at `medium` effort** | If it oscillates between two approaches, try raising effort to `high` or testing another agent harness | Not yet isolated between model regression vs. specific agent orchestration | First-hand observation + scattered `r/ClaudeCode` reports, `2026-12-28` · **Pending self-test** |
 
@@ -46,11 +48,12 @@ This is a living routing index I maintain first for **my own daily work and mult
 ## Copy-Paste Agent Routing Snippet (`AGENTS.md` / System Prompt)
 
 ```markdown
-## Default Multi-Model Routing (updated 2026-12-29; adjust to your subscriptions)
+## Default Multi-Model Routing (updated 2027-01-01; adjust to your subscriptions)
 - Fuzzy goals, early brainstorming, need pushback: start with Opus to lock scope.
 - Clear brief, multi-turn iteration where staying in scope matters: route to Neon; confirm boundaries before editing.
 - Independent code review, bug hunting, argument/doc audit: pass original brief + output to Astra (GPT 6.3) read-only (list gaps/bugs only, no rewrite), then revise with the builder model.
-- 3D, animation, game visuals, heavy visual frontend: default to Opus, not Neon.
+- To clarify a disagreement, ask Astra to state each side’s question and what evidence is missing.
+- Try Opus 5.6 for base geometry. Test Neon High for edits with existing tools and check matched renders.
 - Heavy math/physics/long reasoning: prefer GPT 6.3 or Carbon; judge by verified results, not conversational polish.
 ```
 
@@ -76,4 +79,5 @@ Don't just leave a hot take — [open a Field Report Issue](../../issues/new?tem
 
 | Version | Date | Change | Evidence & Next Check-In |
 | --- | --- | --- | --- |
+| `v0.2` | 2027-01-01 | Narrowed the blanket advice to avoid Neon for 3D and added a use for Astra in early discussion | [Follow-up](./evidence/2027-01-01-neon-vs-opus.md) · Controlled self-test pending |
 | `v0.1` | 2026-12-29 | Initial playbook with 6 task rows, 3 field rules, copy-paste routing snippet, and 2 reusable prompt templates | Based on [`evidence/2026-12-29-neon-vs-opus.md`](./evidence/2026-12-29-neon-vs-opus.md) + first-hand observation; next self-test check-in `2027-01-12`. |
